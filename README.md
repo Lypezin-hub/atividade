@@ -1,39 +1,40 @@
 # Projeto Clínica — Arquitetura em Camadas
 
-**Atividade:** Aula 9 — Arquitetura em Camadas e MVC  
-**Funcionalidade escolhida (User Story):** como atendente, quero cadastrar e consultar pacientes para manter os dados básicos organizados.
+**Atividade:** Aula 9 — Arquitetura em Camadas e MVC
 
-## Objetivo
+## 1. Objetivo
 
-Organizar a funcionalidade de pacientes separando responsabilidades entre Controller, Service, Repository, Model e DTO. O exemplo utiliza FastAPI e armazenamento em memória, sem banco de dados externo, para manter a atividade simples e fácil de executar.
+Desenvolver uma funcionalidade de cadastro e consulta de pacientes utilizando a arquitetura em camadas, organizando o código e separando as responsabilidades do sistema.
 
-## Arquitetura
+## 2. Arquitetura do sistema
+
+A aplicação utiliza a seguinte estrutura:
 
 ```text
 Cliente
   |
   v
-Controller (HTTP / validação da entrada)
+Controller
   |
   v
-Service (caso de uso e regras de negócio)
+Service
   |
   v
-Repository (acesso e armazenamento dos dados)
+Repository
   |
   v
-Model (entidade Paciente)
+Model
 ```
 
 ### Responsabilidades
 
-- **Controller:** recebe as requisições HTTP, chama o Service e transforma erros conhecidos em respostas HTTP. Não contém regra de negócio.
-- **Service:** executa o caso de uso de cadastro e impede CPF duplicado.
-- **Repository:** concentra as operações de armazenamento e consulta. Nesta atividade, os dados ficam em memória.
+- **Controller:** recebe as requisições e encaminha as operações.
+- **Service:** executa as regras de negócio, como a verificação de CPF duplicado.
+- **Repository:** realiza o armazenamento e a consulta dos pacientes.
 - **Model:** representa a entidade Paciente.
-- **DTO:** define os dados recebidos e devolvidos pela API.
+- **DTO:** define os dados utilizados na comunicação da API.
 
-## Estrutura de pastas
+## 3. Estrutura do projeto
 
 ```text
 atividade/
@@ -48,75 +49,25 @@ atividade/
 └── README.md
 ```
 
-## Como executar
+## 4. Funcionalidades implementadas
 
-Recomendado: Python 3.10 ou superior.
+- Cadastro de pacientes.
+- Consulta de pacientes cadastrados.
+- Busca de paciente pelo ID.
+- Validação de CPF duplicado.
+- Tratamento de respostas HTTP.
 
-```bash
-python -m venv .venv
-```
+## 5. Tecnologias utilizadas
 
-No Windows:
+- Python
+- FastAPI
+- Pydantic
+- Pytest
 
-```powershell
-.venv\Scripts\activate
-```
+Os dados são armazenados em memória, sem utilização de banco de dados externo.
 
-Instale as dependências:
+## 6. Decisão arquitetural
 
-```bash
-pip install -r requirements.txt
-```
+A arquitetura em camadas foi adotada para separar as responsabilidades do sistema, reduzir o acoplamento e facilitar a manutenção do código.
 
-Inicie a API:
-
-```bash
-uvicorn main:app --reload
-```
-
-Abra `http://127.0.0.1:8000/docs` para testar os endpoints.
-
-## Endpoints
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/` | Verifica se a API está funcionando |
-| POST | `/pacientes/` | Cadastra um paciente |
-| GET | `/pacientes/` | Lista os pacientes cadastrados |
-| GET | `/pacientes/{paciente_id}` | Busca um paciente pelo ID |
-
-Exemplo de JSON para cadastro:
-
-```json
-{
-  "nome": "Ana Silva",
-  "cpf": "123.456.789-00",
-  "idade": 25
-}
-```
-
-O CPF é armazenado apenas com números. Se já existir um paciente com o mesmo CPF, a API retorna HTTP 409.
-
-## Testes
-
-Execute:
-
-```bash
-pytest
-```
-
-Os testes verificam o cadastro e a regra de negócio que impede CPFs duplicados.
-
-## Etapas sugeridas de commits
-
-Para que o histórico do Git represente as etapas da atividade, faça commits separados ao enviar os arquivos:
-
-1. `docs: documenta a arquitetura em camadas`
-2. `refactor: separa controller, service e repository`
-3. `test: adiciona testes para cadastro de pacientes`
-
-> Observação: o histórico de commits e a Pull Request precisam ser criados no GitHub pelo responsável pelo repositório. Colocar os arquivos no ZIP não cria esses registros automaticamente.
-
-## Decisão arquitetural
-
-A separação foi adotada para reduzir o acoplamento e manter cada parte com uma responsabilidade clara. Assim, o Controller fica responsável pelo HTTP, o Service concentra a regra de negócio e o Repository isola o armazenamento. Essa organização facilita manutenção e testes, conforme o conteúdo da Aula 9.
+O Controller gerencia as requisições, o Service concentra as regras de negócio e o Repository é responsável pelo acesso aos dados. Essa divisão torna o projeto mais organizado e facilita a realização de testes.
